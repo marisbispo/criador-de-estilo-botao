@@ -1,58 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Button Creator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <section class="criador-botao">
-    <form id="controles">
-      <label for="text">texto:</label>
-      <input type="text" name="text" id="text" />
-      <label for="color">color: </label>
-      <input type="color" name="color" id="color">
-      <label for="backgroundColor">background-color: </label>
-      <input type="color" name="backgroundColor" id="backgroundColor">
-      <label for="height">altura</label>
-      <input type="range" name="height" id="height" min="0" max="200">
-      <label for="width">largura</label>
-      <input type="range" name="width" id="width" min="0" max="600">
-      <label for="border">borda</label>
-      <input type="text" name="border" id="border">
-      <label for="borderRadius">border-radius</label>
-      <input type="range" name="borderRadius" id="borderRadius" min="0" max="50">
-      <select name="fontFamily" id="fontFamily">
-        <option value="Arial">Arial</option>
-        <option value="Georgia">Georgia</option>
-        <option value="monospace">monospace</option>
-      </select>
+  <main class="criador-botao">
+    <form id="controles" class="controles">
+      <div class="campo">
+        <label for="text">Texto</label>
+        <input type="text" name="text" id="text" placeholder="Ex: Clique aqui">
+      </div>
 
-      <label for="fontSize">font size</label>
-      <input type="number" name="fontSize" id="fontSize">
+      <div class="campo-linha">
+        <div class="campo">
+          <label for="color">Cor do texto</label>
+          <input type="color" name="color" id="color" value="#ffffff">
+        </div>
 
-      <label for="cursor" class="cursor">cursor</label>
-      <select name="cursor" id="cursor" class="cursor-select">
-        <option value="auto">auto</option>
-        <option value="alias">alias</option>
-        <option value="pointer">pointer</option>
-        <option value="progress">progress</option>
-        <option value="crosshair">crosshair</option>
-        <option value="grab">grab</option>
-        <option value="grabbing">grabbing</option>
-        <option value="help">help</option>
-        <option value="wait">wait</option>
-      </select>
+        <div class="campo">
+          <label for="backgroundColor">Cor de fundo</label>
+          <input type="color" name="backgroundColor" id="backgroundColor" value="#111827">
+        </div>
+      </div>
+
+      <div class="campo">
+        <div class="label-valor">
+          <label for="height">Altura</label>
+          <span id="height-valor">44px</span>
+        </div>
+        <input type="range" name="height" id="height" min="24" max="200" value="44">
+      </div>
+
+      <div class="campo">
+        <div class="label-valor">
+          <label for="width">Largura</label>
+          <span id="width-valor">160px</span>
+        </div>
+        <input type="range" name="width" id="width" min="60" max="500" value="160">
+      </div>
+
+      <div class="campo">
+        <label for="border">Borda</label>
+        <input type="text" name="border" id="border" placeholder="Ex: 1px solid #111827">
+      </div>
+
+      <div class="campo">
+        <div class="label-valor">
+          <label for="borderRadius">Border-radius</label>
+          <span id="borderRadius-valor">8px</span>
+        </div>
+        <input type="range" name="borderRadius" id="borderRadius" min="0" max="50" value="8">
+      </div>
+
+      <div class="campo-linha">
+        <div class="campo">
+          <label for="fontFamily">Fonte</label>
+          <select name="fontFamily" id="fontFamily">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="monospace">Monospace</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="fontSize">Tamanho (px)</label>
+          <input type="number" name="fontSize" id="fontSize" min="10" max="72" value="16">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="cursor">Cursor</label>
+        <select name="cursor" id="cursor">
+          <option value="pointer">pointer</option>
+          <option value="auto">auto</option>
+          <option value="alias">alias</option>
+          <option value="progress">progress</option>
+          <option value="crosshair">crosshair</option>
+          <option value="grab">grab</option>
+          <option value="grabbing">grabbing</option>
+          <option value="help">help</option>
+          <option value="wait">wait</option>
+        </select>
+      </div>
+
+      <button type="button" id="reset-btn" class="btn-secundario">Resetar estilos</button>
     </form>
+
     <section class="resultado">
-      <button class="btn">Clique</button>
-      <pre><code class="css"></code></pre>
+      <div class="preview-box">
+        <button type="button" class="btn">Clique</button>
+      </div>
+
+      <div class="codigo-box">
+        <div class="codigo-topo">
+          <span>CSS gerado</span>
+          <button type="button" id="copiar-css" class="btn-copiar">Copiar CSS</button>
+        </div>
+        <pre><code class="css"></code></pre>
+      </div>
     </section>
-  </section>
+  </main>
+
   <script src="js/script.js"></script>
 </body>
 
