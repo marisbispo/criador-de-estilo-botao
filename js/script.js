@@ -124,9 +124,27 @@ function showCss() {
     .map((item) => item.trim())
     .filter(Boolean);
 
-  css.innerHTML = regras.length
-    ? regras.map(formatarLinhaCss).join('')
-    : '<span class="css-comentario">/* Altere os controles para gerar o CSS */</span>';
+  if (!regras.length) {
+    css.innerHTML = '<span class="css-comentario">/* Altere os controles para gerar o CSS */</span>';
+    return;
+  }
+
+  const abertura =
+    `<span class="css-linha">` +
+    `<span class="css-seletor">.botao</span> ` +
+    `<span class="css-pont">{</span>` +
+    `</span>`;
+
+  const corpo = regras
+    .map((regra) => formatarLinhaCss(regra).replace('<span class="css-linha">', '<span class="css-linha css-indent">'))
+    .join('');
+
+  const fechamento =
+    `<span class="css-linha">` +
+    `<span class="css-pont">}</span>` +
+    `</span>`;
+
+  css.innerHTML = abertura + corpo + fechamento;
 }
 
 controles.addEventListener('input', handleChange);

@@ -152,9 +152,14 @@ input[type="range"] {
 }
 
 .css {
-  font-family: 'Fira Code', Consolas, Monaco, monospace;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.css-indent {
+  padding-left: 24px;
 }
 
 .css-linha {
